@@ -282,8 +282,10 @@ function Update-System {
             if (Get-Command dotnet -ErrorAction SilentlyContinue) {
                 # Package Ids of global .NET tools to exclude from the update.
                 $DotnetToolsBlacklist = @(
-                    "dependencyvisualizertool"  # corporate tool for dependency-track
-                    "nexus.claude.analysis"     # corporate tracking tool
+                    "dependencyvisualizertool"  # internal corporate tools
+                    "nexus.claude.analysis"
+                    "swl-mcp"
+                    "swl-toolbox"
                 )
 
                 if ($DotnetToolsBlacklist.Count -eq 0) {

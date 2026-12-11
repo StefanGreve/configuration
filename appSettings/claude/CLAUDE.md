@@ -74,8 +74,6 @@
 
 ## Task Management
 
-- Track tasks in a `todo.md` file at the repository root, following the `devkit:taskmgr` skill
-  for how entries are retired.
 - If the current working directory is part of a git repository, suggest a commit message after
   completing a task, following the `devkit:commit-message` skill.
 

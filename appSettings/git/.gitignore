@@ -1,14 +1,5 @@
-# personal notes
-audit*.md
-note*.md
-task*.md
-todo*.md
-plan*.md
-research*.md
-future*.md
-review*.md
-
 # graphify
 graphify-out/
 
+# claude
 **/.claude/settings.local.json

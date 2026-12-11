@@ -15,6 +15,7 @@
       "Bash(git status *)",
       "Bash(git diff *)",
       "Bash(git log *)",
+      "Bash(marginalia-sync push *)",
       "PowerShell(dotnet build *)",
       "PowerShell(git status *)",
       "PowerShell(git diff *)",
@@ -40,7 +41,8 @@
   },
   "enabledPlugins": {
     "csharp-lsp@claude-plugins-official": true,
-    "devkit@stefangreve-plugins": true
+    "devkit@stefangreve-plugins": true,
+    "marginalia@stefangreve-plugins": true
   },
   "extraKnownMarketplaces": {
     "stefangreve-plugins": {
@@ -57,16 +59,16 @@
     "enabled": true,
     "language": "en_US"
   },
-  "effortLevel": "high",
+  "effortLevel": "medium",
+  "modelSettings": {
+    "claude-opus-5-5": {
+      "effortLevel": "medium"
+    }
+  },
   "autoUpdatesChannel": "stable",
   "tui": "fullscreen",
   "showThinkingSummaries": true,
   "theme": "dark",
   "editorMode": "vim",
-  "autoCompactEnabled": true,
-  "modelSettings": {
-    "claude-opus-5-5": {
-      "effortLevel": "high"
-    }
-  }
+  "autoCompactEnabled": true
 }

@@ -3,3 +3,9 @@ graphify-out/
 
 # claude
 **/.claude/settings.local.json
+
+# obsidian
+**/.obsidian/workspace.json
+**/.obsidian/workspace-mobile.json
+**/.obsidian/graph.json
+**/.obsidian/cache

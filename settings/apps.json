@@ -55,6 +55,7 @@
             "sourcelink"
         ],
         "npm": [
+            "@devcontainers/cli",
             "@microsoft/learn-cli"
         ],
         "psmodule": [

@@ -290,14 +290,16 @@ function Update-System {
                     "swisslab.usp"
                 )
 
+                $NuGetSource = "https://api.nuget.org/v3/index.json"
+
                 if ($DotnetToolsBlacklist.Count -eq 0) {
-                    dotnet tool update --global --all
+                    dotnet tool update --global --all --source $NuGetSource
                 } else {
                     $InstalledTools = (dotnet tool list --global --format json | ConvertFrom-Json).data.packageId
 
                     foreach ($Tool in $InstalledTools) {
                         if ($Tool -in $DotnetToolsBlacklist) { continue }
-                        dotnet tool update --global $Tool
+                        dotnet tool update --global $Tool --source $NuGetSource
                     }
                 }
             } elseif ($DotnetTools.IsPresent) {

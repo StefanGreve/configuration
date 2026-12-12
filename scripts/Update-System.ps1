@@ -283,9 +283,11 @@ function Update-System {
                 # Package Ids of global .NET tools to exclude from the update.
                 $DotnetToolsBlacklist = @(
                     "dependencyvisualizertool"  # internal corporate tools
+                    "gelyn"
                     "nexus.claude.analysis"
-                    "swl-mcp"
-                    "swl-toolbox"
+                    "swisslab.mcp"
+                    "swisslab.toolbox"
+                    "swisslab.usp"
                 )
 
                 if ($DotnetToolsBlacklist.Count -eq 0) {

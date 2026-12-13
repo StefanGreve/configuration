@@ -128,7 +128,20 @@ process {
             $McpServers = $Apps | Select-Object -ExpandProperty "McpServers"
 
             foreach ($Server in $McpServers.PSObject.Properties) {
-                Register-McpServer -Name $Server.Name -Definition $Server.Value
+                $BearerToken = $null
+
+                # GitHub's OAuth server does not support dynamic client registration, so the remote
+                # server needs a token in the Authorization header.
+                if ($Server.Name -eq "github") {
+                    $BearerToken = (Get-Command gh -ErrorAction SilentlyContinue) ? (gh auth token 2> $null) : $null
+
+                    if (!$BearerToken) {
+                        Write-Warning "No GitHub CLI token is available; run `"gh auth login`" and try again. Skipping the github MCP server."
+                        continue
+                    }
+                }
+
+                Register-McpServer -Name $Server.Name -Definition $Server.Value -BearerToken $BearerToken
             }
         } else {
             Write-Warning "Claude Code is not on PATH; skipping MCP server registration."
@@ -150,6 +163,7 @@ process {
 
                 foreach ($Directory in @($UserScripts, [Path]::Combine($HOME, ".local", "bin"))) {
                     $UserPath = [Environment]::GetEnvironmentVariable("Path", [EnvironmentVariableTarget]::User)
+
                     if (($UserPath -split ";") -notcontains $Directory) {
                         [Environment]::SetEnvironmentVariable("Path", "$UserPath;$Directory", [EnvironmentVariableTarget]::User)
                     }
@@ -191,6 +205,7 @@ process {
             Write-Warning "Registry import requires administrator rights; requesting elevation..."
             $Commands = ($RegistryFiles | ForEach-Object { "reg import `"$($_.FullName)`"" }) -join "`n"
             $Encoded = [Convert]::ToBase64String([Text.Encoding]::Unicode.GetBytes($Commands))
+
             Start-Process -FilePath (Get-Process -Id $PID).Path -Verb RunAs -Wait -ArgumentList @(
                 "-NoProfile", "-EncodedCommand", $Encoded
             )

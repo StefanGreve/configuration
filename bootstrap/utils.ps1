@@ -159,15 +159,28 @@ function Register-McpServer {
         [string] $Name,
 
         [Parameter(Position = 1, Mandatory)]
-        [psobject] $Definition
+        [psobject] $Definition,
+
+        [Parameter()]
+        [string] $BearerToken
     )
 
     process {
+        # Work on a deep copy so the token never ends up in the object read from apps.json.
+        $Server = $Definition | ConvertTo-Json -Depth 10 | ConvertFrom-Json -AsHashtable
+
+        if ($BearerToken) {
+            if (!$Server.ContainsKey("headers")) {
+                $Server["headers"] = @{}
+            }
+
+            $Server["headers"]["Authorization"] = "Bearer $BearerToken"
+        }
+
         # User scope keeps the server available in every project. add-json refuses to
         # overwrite an existing registration, so the entry is dropped beforehand to keep
         # repeated bootstrap runs idempotent; removing an absent server is not an error.
         claude mcp remove $Name --scope user *> $null
-
-        claude mcp add-json $Name ($Definition | ConvertTo-Json -Compress) --scope user
+        claude mcp add-json $Name ($Server | ConvertTo-Json -Depth 10 -Compress) --scope user
     }
 }

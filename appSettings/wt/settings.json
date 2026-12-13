@@ -250,7 +250,7 @@
             "colorScheme": "PowerShellDark",
             "commandline": "%LOCALAPPDATA%\\Microsoft\\WindowsApps\\pwsh.exe -NoLogo",
             "cursorShape": "vintage",
-            "elevate": true,
+            "elevate": false,
             "font":
             {
                 "face": "Perfect DOS VGA 437 Win",

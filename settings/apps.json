@@ -110,6 +110,7 @@
     "Extensions": {
         "code": [
             "albert.tabout",
+            "anthropic.claude-code",
             "editorconfig.editorconfig",
             "ecmel.vscode-html-css",
             "github.vscode-github-actions",
@@ -121,18 +122,19 @@
             "ms-python.isort",
             "ms-python.python",
             "ms-python.vscode-pylance",
-            "ms-toolsai.jupyter",
+            "ms-vscode.cpptools-extension-pack",
             "ms-vscode.hexeditor",
             "ms-vscode.makefile-tools",
             "ms-vscode.powershell",
+            "ms-vscode.vscode-serial-monitor",
             "ms-vscode-remote.remote-containers",
             "ms-vscode-remote.remote-ssh",
             "ms-vscode-remote.remote-wsl",
+            "pspester.pester-test",
             "redhat.vscode-xml",
             "shalldie.background",
+            "tomoyukim.vscode-mermaid-editor",
             "usernamehw.errorlens",
-            "visualstudioexptteam.intellicode-api-usage-examples",
-            "visualstudioexptteam.vscodeintellicode",
             "vscode-icons-team.vscode-icons",
             "XadillaX.viml"
         ]

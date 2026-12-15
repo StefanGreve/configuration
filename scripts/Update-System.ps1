@@ -63,10 +63,10 @@ function Update-System {
     begin {
         $WindowsUpdate = [switch]$PSBoundParameters["WindowsUpdate"]
 
-        $HasInternetConnection = Test-Connection -TargetName "www.google.com" -Count 3 -Quiet
+        $HasInternetConnection = Test-Connection -TargetName "www.google.com" -TcpPort 443 -Quiet
 
         if (!$HasInternetConnection) {
-            Write-Error "Failed to connect to the internet. Please check your network settings and try again." -ErrorAction Stop -Category ConnectionError
+            Write-Error "Could not open a TCP connection to www.google.com on port 443. Check the network connection, proxy and firewall settings, then try again." -ErrorAction Stop -Category ConnectionError
         }
     }
     process {
